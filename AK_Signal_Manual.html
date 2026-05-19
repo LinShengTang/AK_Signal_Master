@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AK Signal Manual｜Ch6 題材判斷與選題系統</title>
+<style>
+:root{
+  --bg:#0b1220;
+  --paper:#f8fafc;
+  --paper2:#eef6ff;
+  --ink:#142033;
+  --muted:#64748b;
+  --line:#d6e0ee;
+  --blue:#2563eb;
+  --cyan:#0891b2;
+  --green:#15803d;
+  --amber:#b45309;
+  --red:#b91c1c;
+  --purple:#7c3aed;
+  --slate:#334155;
+  --shadow:0 18px 48px rgba(15,23,42,.18);
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 8% 0%,rgba(8,145,178,.24),transparent 28%),
+    radial-gradient(circle at 92% 12%,rgba(37,99,235,.20),transparent 32%),
+    linear-gradient(135deg,#eaf6fb,#f8fafc 46%,#eef2ff);
+  line-height:1.78;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  opacity:.22;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(37,99,235,.05) 1px, transparent 1px),
+    linear-gradient(90deg,rgba(37,99,235,.05) 1px, transparent 1px);
+  background-size:30px 30px;
+}
+nav{
+  position:sticky;top:0;z-index:30;
+  background:rgba(11,18,32,.94);
+  backdrop-filter:blur(14px);
+  color:#e5e7eb;
+  border-bottom:3px solid var(--cyan);
+}
+.nav-inner{
+  max-width:1200px;margin:0 auto;
+  display:flex;align-items:center;gap:8px;
+  padding:10px 18px;
+  overflow-x:auto;
+}
+.logo{font-weight:900;white-space:nowrap;letter-spacing:-.03em;margin-right:10px}
+.badge{
+  font-size:12px;padding:3px 9px;border-radius:999px;background:var(--cyan);color:white;font-weight:800;white-space:nowrap;
+}
+nav a{color:#cbd5e1;text-decoration:none;font-size:13px;padding:7px 9px;border-radius:999px;white-space:nowrap}
+nav a:hover{background:rgba(255,255,255,.1);color:white}
+.wrap{max-width:1200px;margin:0 auto;padding:34px 18px 84px;position:relative}
+.hero{
+  padding:46px 36px;border-radius:32px;
+  background:linear-gradient(135deg,rgba(248,250,252,.95),rgba(238,246,255,.9));
+  box-shadow:var(--shadow);
+  border:1px solid rgba(8,145,178,.22);
+  margin-bottom:24px;
+  position:relative;overflow:hidden;
+}
+.hero:after{
+  content:"";
+  position:absolute;right:-120px;top:-120px;width:330px;height:330px;border-radius:50%;
+  background:radial-gradient(circle,rgba(8,145,178,.22),transparent 68%);
+}
+.kicker{font-size:13px;color:var(--cyan);font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(36px,6vw,66px);line-height:1.02;margin:12px 0 14px;letter-spacing:-.065em;color:#0f172a}
+.hero p{font-size:18px;color:#475569;max-width:840px;margin:0}
+.callout{
+  margin-top:22px;border-left:5px solid var(--cyan);background:rgba(8,145,178,.08);
+  padding:16px 18px;border-radius:16px;color:#174152;font-weight:800;
+}
+.section{margin-top:36px}
+.section h2{font-size:30px;margin:0 0 8px;letter-spacing:-.04em;color:#0f172a}
+.section-desc{margin:0 0 16px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{
+  grid-column:span 6;
+  background:rgba(248,250,252,.94);
+  border:1px solid rgba(148,163,184,.32);
+  border-radius:var(--radius);
+  padding:22px;
+  box-shadow:0 12px 28px rgba(15,23,42,.09);
+}
+.card.full{grid-column:span 12}
+.card.third{grid-column:span 4}
+.card.quarter{grid-column:span 3}
+h3{font-size:20px;margin:0 0 10px;color:#0f172a}
+ul{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+.small{font-size:13px;color:var(--muted)}
+.good{border-left:5px solid var(--green)}
+.warn{border-left:5px solid var(--red)}
+.blue{border-left:5px solid var(--blue)}
+.cyan{border-left:5px solid var(--cyan)}
+.amber{border-left:5px solid var(--amber)}
+.purple{border-left:5px solid var(--purple)}
+.table-wrap{overflow-x:auto;border-radius:18px;border:1px solid var(--line);background:white;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:800px;background:white}
+th,td{padding:12px 14px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top;font-size:14px}
+th{background:#cffafe;color:#164e63;font-weight:900;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.code{
+  background:#0f172a;color:#cffafe;border-radius:14px;padding:15px;overflow-x:auto;
+  font-family:"JetBrains Mono","Consolas",monospace;font-size:13px;line-height:1.7;
+}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:900;color:#1e293b;
+}
+.arrow{color:var(--cyan);font-weight:900}
+.pillrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{
+  font-size:12px;font-weight:800;color:#155e75;background:#cffafe;border:1px solid #a5f3fc;
+  padding:5px 9px;border-radius:999px;
+}
+.matrix{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px;
+}
+.box{
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;
+}
+.box strong{color:#0f172a}
+.practice{counter-reset:day}
+.day{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.day:before{
+  counter-increment:day;content:"Step " counter(day);
+  display:inline-block;font-weight:900;background:var(--cyan);color:#fff;border-radius:999px;padding:2px 9px;margin-right:8px;font-size:12px;
+}
+.footer{
+  margin-top:48px;padding:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;
+}
+@media(max-width:900px){
+  .card,.card.third,.card.quarter{grid-column:span 12}
+  .hero{padding:30px 22px}
+  .matrix{grid-template-columns:1fr}
+  .arrow{display:none}
+}
+@media print{
+  nav{display:none}
+  body{background:#fff}
+  body:before{display:none}
+  .hero,.card{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <div class="logo">AK Creator Monetization</div>
+    <div class="badge">Ch6 Signal</div>
+    <a href="#definition">定義</a>
+    <a href="#noise">Signal vs Noise</a>
+    <a href="#sources">來源矩陣</a>
+    <a href="#scoring">強度分級</a>
+    <a href="#decision">決策框架</a>
+    <a href="#diagnosis">失敗診斷</a>
+    <a href="#tools">工具對接</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">AK Signal Manual v1.0</div>
+    <h1>Signal 不是靈感，<br>是題材是否值得做的判斷系統。</h1>
+    <p>每天都有很多資訊：留言、私訊、搜尋詞、競品爆文、後台數據。Signal 系統的任務，是分辨哪些是真實受眾需求，哪些只是背景噪音。</p>
+    <div class="callout">最高原則：一個題材不只要「看起來有趣」，還要對應 Strategy、能變成 Hook / Script / CTA，並能被 Performance 回收驗證。</div>
+  </section>
+
+  <section class="section" id="definition">
+    <h2>1. Signal 是什麼？</h2>
+    <p class="section-desc">Signal 是選題的上游判斷層，它只回答一個問題：這個題材值得做嗎？</p>
+    <div class="grid">
+      <div class="card good">
+        <h3>一句話定義</h3>
+        <p>Signal 是來自受眾、市場或數據的具體訊息，用來判斷一個題材是否值得製作成內容。</p>
+      </div>
+      <div class="card blue">
+        <h3>工具化公式</h3>
+        <div class="code">Signal = 來源可信 × 受眾對應 × Strategy 對齊 × 可執行性</div>
+        <p class="small">此框架屬 practical_inference / first_party_framework，不是平台官方規則。</p>
+      </div>
+      <div class="card full warn">
+        <h3>Signal 不是什麼</h3>
+        <div class="pillrow">
+          <span class="pill">不是我覺得有趣</span>
+          <span class="pill">不是熱門話題</span>
+          <span class="pill">不是競品爆文</span>
+          <span class="pill">不是搜尋量高</span>
+          <span class="pill">不是我想分享</span>
+          <span class="pill">不是爆款保證</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="noise">
+    <h2>2. Signal vs Noise</h2>
+    <p class="section-desc">熱門、吵、多人討論，不一定代表你的受眾需要，也不一定能接上你的轉化路徑。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>判斷項</th><th>Signal</th><th>Noise</th></tr></thead>
+        <tbody>
+          <tr><td>來源</td><td>受眾的真實行為：問、搜、私訊、留言</td><td>市場表面現象：熱搜、爆文、趨勢</td></tr>
+          <tr><td>重複性</td><td>多個來源重複出現同一問題</td><td>一次性出現，無法重複驗證</td></tr>
+          <tr><td>Strategy 對應</td><td>對應你的受眾和 Content Pillar</td><td>和你的受眾或定位無關</td></tr>
+          <tr><td>可執行性</td><td>能變成 Hook → Script → CTA</td><td>有話題性但無法接轉化路徑</td></tr>
+          <tr><td>時效性</td><td>反映持續性需求</td><td>可能只是短期熱潮</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid" style="margin-top:16px">
+      <div class="card warn"><h3>False Signal 1｜競品爆文</h3><p>競品爆文只代表它在對方策略裡有效，不代表符合你的 Strategy。真正可提取的是留言裡的受眾問題。</p></div>
+      <div class="card warn"><h3>False Signal 2｜單一留言</h3><p>一個人問，不等於一群人需要。先記錄，等重複出現再判斷。</p></div>
+      <div class="card warn"><h3>False Signal 3｜搜尋量高</h3><p>搜尋量高不代表轉化率高，也不代表搜尋者是你的受眾。</p></div>
+      <div class="card good"><h3>真正的 Signal</h3><p>同一問題同時出現在留言、搜尋、私訊或過去內容數據裡，並且能接上你的 Pillar 與 CTA。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>3. Signal 與其他模組的關係</h2>
+    <div class="flow">
+      <div class="step">Strategy 設邊界</div><div class="arrow">→</div>
+      <div class="step">Signal 收集</div><div class="arrow">→</div>
+      <div class="step">Hook / Script / CTA 使用</div><div class="arrow">→</div>
+      <div class="step">Performance 驗證</div><div class="arrow">→</div>
+      <div class="step">回饋下一輪 Signal</div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>模組</th><th>Signal 的角色</th></tr></thead>
+        <tbody>
+          <tr><td>Strategy</td><td>定義受眾和 Content Pillar，Signal 必須在這個框架內才算有效。</td></tr>
+          <tr><td>Hook</td><td>Signal 告訴你受眾用什麼語言描述問題。</td></tr>
+          <tr><td>Script</td><td>Signal 提供真實痛點細節，Script 用來兌現承諾。</td></tr>
+          <tr><td>CTA</td><td>Signal 顯示受眾在哪個決策階段，CTA 才能設計下一步。</td></tr>
+          <tr><td>Stories</td><td>DM Signal 和留言 Signal 可轉成日常對話素材。</td></tr>
+          <tr><td>Algorithm</td><td>Platform Signal 來自後台，但不能把演算法波動誤判成需求改變。</td></tr>
+          <tr><td>Performance</td><td>發布後數據是驗證 Signal 是否成立的客觀回饋。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="sources">
+    <h2>4. 七種 Signal 來源</h2>
+    <p class="section-desc">來源不同，可信度與用途也不同。不要把所有資訊都當成同等級訊號。</p>
+    <div class="grid">
+      <div class="card third cyan"><h3>Audience Signal</h3><p>留言、公開評論、社群討論。重點是受眾用自己的語言描述問題。</p></div>
+      <div class="card third blue"><h3>Search Signal</h3><p>自動補全、搜尋詞、關鍵字工具。反映主動搜尋，但要用 Strategy 過濾。</p></div>
+      <div class="card third purple"><h3>Platform Signal</h3><p>後台 Analytics，如留存、CTR、收藏、完播。單次波動不等於需求變化。</p></div>
+      <div class="card third amber"><h3>Competitor Signal</h3><p>同業帳號與留言反應。看受眾問題，不要抄競品角度。</p></div>
+      <div class="card third good"><h3>DM Signal</h3><p>觀眾主動私訊的問題。通常是高意向訊號，代表購買前疑慮。</p></div>
+      <div class="card third blue"><h3>Performance Signal</h3><p>過去內容數據。看留存高 + DM 多的題材，複製方向並深化。</p></div>
+      <div class="card full good"><h3>First-party Signal</h3><p>來自學員、客戶、社群成員的回饋。最直接，但要區分「已購買後需求」與「購買前需求」。</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="scoring">
+    <h2>5. Signal 強度分級</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>等級</th><th>判斷標準</th><th>行動</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Strong</strong></td><td>多個來源重複出現、對應 Strategy、能變 Hook、有 DM 或具體問法。</td><td>進入內容生產。</td></tr>
+          <tr><td><strong>Medium</strong></td><td>任兩項成立，例如單一來源重複出現、搜尋量高但無 DM 驗證。</td><td>再收集一輪，確認能否升級。</td></tr>
+          <tr><td><strong>Weak</strong></td><td>單一來源、只出現一次，或只有受眾對應但沒有重複驗證。</td><td>記錄，觀察是否再次出現。</td></tr>
+          <tr><td><strong>False / Noise</strong></td><td>不對應 Strategy，只是熱門，無法接 CTA 或 Conversion Path。</td><td>捨棄。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="decision">
+    <h2>6. Signal 決策框架</h2>
+    <p class="section-desc">每個 Signal 進入內容前，先過六個問題。</p>
+    <div class="practice">
+      <div class="day"><strong>受眾對應？</strong>這個 Signal 是否來自 Strategy 定義的受眾？不是就捨棄。</div>
+      <div class="day"><strong>Pillar 對應？</strong>這個題材是否屬於某條 Content Pillar？不是就捨棄。</div>
+      <div class="day"><strong>Hook 可行？</strong>是否能變成一個清楚的 Hook 語句？不行就重定義角度。</div>
+      <div class="day"><strong>Script 可寫？</strong>是否有足夠內容支撐一支影片？不行就先記錄。</div>
+      <div class="day"><strong>CTA 可接？</strong>做完這支影片，受眾下一步去哪裡？</div>
+      <div class="day"><strong>Performance 可驗？</strong>發布前就定義要看哪些數據驗證。</div>
+    </div>
+    <div class="card full blue">
+      <h3>決策輸出</h3>
+      <div class="code">全部通過 → use
+Q1 或 Q2 失敗 → discard
+Q3–Q6 有一個失敗 → watch / 重新定義 / 等待更多訊號</div>
+    </div>
+  </section>
+
+  <section class="section" id="diagnosis">
+    <h2>7. Signal Failure Diagnosis</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>失敗模式</th><th>症狀</th><th>根因</th><th>修正</th></tr></thead>
+        <tbody>
+          <tr><td>把熱門話題當 Signal</td><td>做很多時事但 DM 低</td><td>沒有 Strategy 過濾</td><td>先問這是不是我的受眾。</td></tr>
+          <tr><td>把單一留言當需求</td><td>做了沒共鳴</td><td>沒有驗證重複性</td><td>等同一問題出現至少三次。</td></tr>
+          <tr><td>把競品爆文當 Signal</td><td>模仿後效果差</td><td>競品 Strategy 不同</td><td>分析留言問題，不抄角度。</td></tr>
+          <tr><td>只看搜尋量</td><td>有流量但 DM / Conversion 為零</td><td>混淆搜尋需求與變現需求</td><td>確認是否能接 Conversion Path。</td></tr>
+          <tr><td>把平台波動誤判為需求改變</td><td>一次下滑就改方向</td><td>沒有多支影片趨勢規則</td><td>至少看三支同類內容模式。</td></tr>
+          <tr><td>把自己想說包裝成受眾需求</td><td>內容深但沒人互動</td><td>出發點是我想講</td><td>回到受眾在哪裡問過。</td></tr>
+          <tr><td>Signal 收集但不處理</td><td>筆記很多但沒有產出</td><td>缺轉換機制</td><td>每週固定 Signal Review。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>8. Signal Review 練習</h2>
+    <div class="matrix">
+      <div class="box"><strong>收集：</strong>本週把留言、私訊、搜尋詞、後台數據、競品留言整理成 10 筆 Signal。</div>
+      <div class="box"><strong>分類：</strong>標註來源：audience / search / platform / competitor / dm / performance / first_party。</div>
+      <div class="box"><strong>評分：</strong>判斷 strong / medium / weak / false。</div>
+      <div class="box"><strong>決策：</strong>每筆給 use / watch / discard。</div>
+      <div class="box"><strong>轉換：</strong>把 use 的 Signal 寫成一個 Hook 草稿。</div>
+      <div class="box"><strong>驗證：</strong>發布前先寫下要看哪個 Performance 指標。</div>
+    </div>
+  </section>
+
+  <section class="section" id="tools">
+    <h2>9. 工具對接</h2>
+    <div class="grid">
+      <div class="card blue">
+        <h3>Screenwriter Pro</h3>
+        <p>Signal 應放在 Strategy Brief 之後、Final Brief 之前，作為題材判斷與選題輸入層。</p>
+        <div class="pillrow">
+          <span class="pill">signal_source</span>
+          <span class="pill">signal_strength</span>
+          <span class="pill">hook_potential</span>
+        </div>
+      </div>
+      <div class="card purple">
+        <h3>v6.5 Execution Core</h3>
+        <p>v6.5 不負責 Signal 判斷，只接收 metadata。</p>
+        <div class="code">signal_metadata:
+  signal_source
+  signal_strength
+  hook_derived_from_signal</div>
+      </div>
+      <div class="card green">
+        <h3>Performance</h3>
+        <p>Performance 負責回收 Signal 是否成立：受眾是否正確、是否有留言 / 私訊 / 收藏 / 完播、是否能導向下一支內容。</p>
+      </div>
+      <div class="card amber">
+        <h3>Hub</h3>
+        <p>Hub 新增 Signal Manual 後，Signal 會位於 Strategy 後，作為「題材是否值得做」的判斷層。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>10. Unsupported Claims to Avoid</h2>
+    <div class="grid">
+      <div class="card warn"><h3>搜尋量高代表需求大</h3><p>正確說法：搜尋量 + 受眾行為同時出現，才算初步驗證。</p></div>
+      <div class="card warn"><h3>競品爆文代表有市場</h3><p>正確說法：競品留言裡的受眾問題，才是可提取 Signal。</p></div>
+      <div class="card warn"><h3>留言多代表需要</h3><p>正確說法：留言品質比留言數量重要。</p></div>
+      <div class="card warn"><h3>Strong Signal 一定爆</h3><p>正確說法：Strong Signal 只代表這題材對你的受眾更可能有效。</p></div>
+    </div>
+  </section>
+
+  <div class="footer">
+    <strong>AK Signal Manual v1.0</strong><br>
+    本手冊為題材判斷與選題系統教學，不保證流量、不保證轉化。Signal 屬 practical_inference / first_party_framework，應持續用 Performance 與第一方回饋驗證。
+  </div>
+</main>
+</body>
+</html>
