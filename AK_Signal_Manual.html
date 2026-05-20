@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AK Signal Manual｜Ch6 題材判斷與選題系統</title>
+<title>AK Signal Manual｜Ch6 題材判斷與選題系統｜Platform Safety Patch v1.0</title>
 <style>
 :root{
   --bg:#0b1220;
@@ -158,6 +158,7 @@ tr:last-child td{border-bottom:none}
   .hero,.card{box-shadow:none}
 }
 </style>
+<!-- AK_Platform_Safety_Patch_v1.0 -->
 </head>
 <body>
 <nav>
@@ -171,6 +172,7 @@ tr:last-child td{border-bottom:none}
     <a href="#decision">決策框架</a>
     <a href="#diagnosis">失敗診斷</a>
     <a href="#tools">工具對接</a>
+    <a href="#platform-safety">Safety</a>
   </div>
 </nav>
 
@@ -377,7 +379,17 @@ Q3–Q6 有一個失敗 → watch / 重新定義 / 等待更多訊號</div>
     </div>
   </section>
 
-  <div class="footer">
+  
+  <section class="section" id="platform-safety">
+    <h2>Platform Safety｜選題風險過濾</h2>
+    <p class="section-desc">Signal 不只判斷題材值不值得做，也要判斷題材能不能安全、原創、可驗證地做。</p>
+    <div class="grid">
+      <div class="card warn"><h3>Topic Risk Filter</h3><ul><li>高版權依賴：影視剪輯、音樂搬運、動漫片段。</li><li>高誤導風險：保證漲粉、保證收入、平台秘密。</li><li>高政策摩擦：敏感政治、仇恨、危險、低俗與自傷相關題材。</li><li>高假互動風險：需要留言+1、互刷、買粉才能成立的題材。</li></ul></div>
+      <div class="card good"><h3>選題安全句</h3><div class="code">這個題材能不能不用侵權素材、不用誇大數字、不用假互動，也能讓受眾覺得有價值？</div></div>
+    </div>
+  </section>
+
+<div class="footer">
     <strong>AK Signal Manual v1.0</strong><br>
     本手冊為題材判斷與選題系統教學，不保證流量、不保證轉化。Signal 屬 practical_inference / first_party_framework，應持續用 Performance 與第一方回饋驗證。
   </div>
